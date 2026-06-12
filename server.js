@@ -92,12 +92,15 @@ app.use(cors({
     credentials: true
 }));
 
-// Global rate limiter (relaxed)
-const limiter = rateLimit({
-    windowMs: 10 * 60 * 1000,
-    max: 100
-});
-app.use(limiter);
+// Global rate limiter (relaxed, skip health checks and test mode)
+if (process.env.NODE_ENV !== 'test') {
+    const limiter = rateLimit({
+        windowMs: 10 * 60 * 1000,
+        max: 100,
+        skip: (req) => req.url.startsWith('/api/v1/health')
+    });
+    app.use(limiter);
+}
 
 // Health checks
 app.get('/api/v1/health/live', (req, res) => {

@@ -1,7 +1,7 @@
-const { v4: uuidv4 } = require('uuid');
+const crypto = require('crypto');
 
 const requestId = (req, res, next) => {
-    const id = req.headers['x-request-id'] || uuidv4();
+    const id = req.headers['x-request-id'] || crypto.randomUUID();
     req.id = id;
     res.setHeader('X-Request-Id', id);
     next();
