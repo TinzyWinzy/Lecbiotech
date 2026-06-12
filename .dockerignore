@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.env
+.env.local
+.git
+.gitignore
+Dockerfile
+.dockerignore
+.docker
+README.md
+docs/
+public/uploads/*
+!public/uploads/.gitkeep
+tests/
+*.log
+.DS_Store
+.cache

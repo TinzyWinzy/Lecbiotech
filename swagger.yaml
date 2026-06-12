@@ -1,0 +1,244 @@
+openapi: 3.0.0
+info:
+  title: LECBiotec API
+  description: Inventory, Order, and Analytics API for LECBiotec PWA.
+  version: 1.0.0
+  contact:
+    email: dev@lecbiotec.com
+
+servers:
+  - url: https://api.lecbiotec.com/v1
+    description: Production Server
+  - url: http://localhost:5000/v1
+    description: Local Development
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: token
+
+  schemas:
+    Order:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            type: object
+            properties:
+              product_id:
+                type: string
+              quantity:
+                type: integer
+        paymentMethod:
+          type: string
+          enum: [ECOCASH, ONEMONEY, VISA, POP]
+        deliveryDetails:
+          type: object
+          properties:
+            address:
+              type: string
+            city:
+              type: string
+    
+    Product:
+      type: object
+      required:
+        - name
+        - sku
+        - price
+      properties:
+        name:
+          type: string
+        sku:
+          type: string
+        category:
+          type: string
+          enum: [CHEMICAL, EQUIPMENT]
+        stockLevels:
+          type: array
+          items:
+            type: object
+            properties:
+              branch:
+                type: string
+              quantity:
+                type: integer
+
+tags:
+  - name: Auth
+    description: User authentication and token management
+  - name: Products
+    description: Catalog and stock management
+  - name: Orders
+    description: Order processing and dispatch
+  - name: AI Analytics
+    description: Stock prediction and reporting
+
+paths:
+  # --- AUTHENTICATION ---
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Login user and set cookie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        200:
+          description: Successful login
+          headers: 
+            Set-Cookie:
+              schema: 
+                type: string
+                example: token=abcde12345; Path=/; HttpOnly
+
+  /auth/me:
+    get:
+      tags:
+        - Auth
+      summary: Get current logged in user
+      security:
+        - cookieAuth: []
+      responses:
+        200:
+          description: User profile returned
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      id: 
+                        type: string
+                      role:
+                        type: string
+                        enum: [CLIENT, DISP, SALES, STORES, MNGMT, ADMIN]
+
+  # --- PRODUCTS ---
+  /products:
+    get:
+      tags:
+        - Products
+      summary: Get all products with filtering
+      parameters:
+        - in: query
+          name: category
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+      responses:
+        200:
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+    post:
+      tags:
+        - Products
+      summary: Create new product (Admin/Stores only)
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
+      responses:
+        201:
+          description: Product Created
+
+  # --- ORDERS ---
+  /orders:
+    post:
+      tags:
+        - Orders
+      summary: Create a new order
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        201:
+          description: Order placed successfully
+  
+  /orders/{id}/dispatch:
+    put:
+      tags:
+        - Orders
+      summary: Mark order as dispatched (Dispatch Role only)
+      security:
+        - cookieAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                courier:
+                  type: string
+                trackingNumber:
+                  type: string
+      responses:
+        200:
+          description: Order status updated to Dispatched
+
+  # --- ANALYTICS ---
+  /analytics/stock-prediction:
+    get:
+      tags:
+        - AI Analytics
+      summary: Get AI-driven stock replenishment suggestions
+      security:
+        - cookieAuth: []
+      responses:
+        200:
+          description: Prediction data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  predictions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        productName:
+                          type: string
+                        daysUntilStockout:
+                          type: integer
+                        suggestedReorderDate:
+                          type: string
+                          format: date

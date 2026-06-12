@@ -1,0 +1,16 @@
+[
+    {
+        "_id": "5d713995b721c3bb38c1f5b1",
+        "name": "Admin User",
+        "email": "admin@gmail.com",
+        "password": "password123",
+        "role": "admin"
+    },
+    {
+        "_id": "5d713995b721c3bb38c1f5b2",
+        "name": "Regular User",
+        "email": "user@gmail.com",
+        "password": "password123",
+        "role": "user"
+    }
+]

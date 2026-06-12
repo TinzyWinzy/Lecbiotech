@@ -1,0 +1,164 @@
+
+System Specifications
+Create a website/system where clients can order products online and keep track of our products and their availability in stock.
+Project Goals
+Create a website for LECBiotec
+Platform should run on Web and Mobile platforms
+Create a User Experience that is simple to follow and use
+Platform should have a Dashboard for all stakeholders (Clients, Warehouse & Stores, and Dispatch etc.)
+Keep track of stock levels at branch and national level
+
+Project Scope
+Develop a Progressive Web Application (PWA) 
+Develop Dashboards for:
+Clients (Make and Modify orders, Generate quotation requests, Make payments, manage delivery details etc.)
+Warehouse and Stores (Record incoming stock, Keep track of stock levels, Request procurement etc.)
+Dispatch (Order Processing, Dispatching orders, recording deliveries etc.)
+Enable users to get quotes on all delivery platforms
+Enable users to pay for their orders from the platform or upload POP
+Enable users to generate quotations
+Collect data and analyse it to help company to model a stock replenishment process
+
+Major Milestones/ Deliverables
+Payment gates integration
+Registration
+CRUD Engine (Clients, Products, Product Packages etc.)
+Quotation Engine
+Payments Engine
+Stock Tracking Engine
+PWA
+Analytics Engine
+
+Features
+Create and manage client accounts, orders, stock, payments and deliveries
+Manage resources
+Validate users and orders on routine
+
+Users and Authentication
+Authentication will be using JWT/cookies
+JWT and cookie should expire in 30 days or allow clients to be perpetually connected
+User registration
+Register as a "client" or ["DISP", "SALES", "STORES", "MNGMT]
+Permissions
+Once registered, a token will be sent along with a cookie (token = xxx)
+Passwords must be hashed
+User login
+User can login with email and password
+Plain text password will compare with stored hashed password
+Once logged in, a token will be sent along with a cookie (token = xxx)
+User logout
+Cookie will be sent to set token = none
+Get user
+Route to get the currently logged in user (via token)
+New User password reset 
+Email sent to new user to reset password
+A hashed token will be emailed to the users registered email address
+A put request can be made to the generated url to reset password
+The token will expire after 10 minutes
+Save new user password
+Password reset (lost password)
+User can request to reset password
+A hashed token will be emailed to the users registered email address
+A put request can be made to the generated url to reset password
+The token will expire after 10 minutes
+Update user info
+Authenticated user only
+Separate route to update password
+Companies, Brokers validation
+Admin only
+Users can only be made “admin” by updating the database field manually
+
+
+Products
+List all Products  in the database
+Pagination
+Select specific fields in result
+Limit number of results
+Filter by fields (chemicals, equipment etc.)
+Get single product
+Create new product
+Modify product
+Add  product category
+Add Branches
+
+Clients
+List all clients  in the database
+Pagination
+Select specific fields in result
+Limit number of results
+Filter by fields (company, status, payment status etc.)
+Get single client
+Create new client
+
+Orders
+List all orders in the database
+Pagination
+Select specific fields in result
+Limit number of results
+Filter by fields (company, status etc.)
+Get single order
+Create dispatch card
+Analytics
+Average delivery time 
+Average cost per order
+Returns per month
+Returns per year
+Returns ratio
+
+Stock Management
+
+Analytics
+Average time to deliver an order
+Average cost per order
+Product moved per month
+Returns Ratio
+Client retention ratio
+Percentage of sales growth
+Net income ratio etc.
+
+Reports???
+
+Payments
+Create Payment Engine to handle payments and claims
+Ecocash
+OneMoney
+Telecash
+POS
+VISA/MASTERCARD
+Upload POP
+Connect Scanner
+
+Routine Jobs
+Check Due date for Orders
+Check Elapsed Time on Orders
+Payment Reminders (Send email or Text) 
+
+Security
+Encrypt passwords and reset tokens
+Prevent NoSQL injections
+Add headers for security (helmet)
+Prevent cross-site scripting - XSS
+Add a rate limit for requests of 100 requests per 10 minutes
+Protect against HTTP params pollution
+
+Deployment (Digital Ocean) 
+Push to GitHub
+Create a droplet
+Clone repo onto the server
+Use PM2 process manager
+Enable firewall (ufw) and open needed ports
+Create an NGINX reverse proxy for port 80
+Connect a domain name
+Install an SSL using Let's Encrypt
+
+or Platform of choice
+
+Code Related Suggestions
+NPM scripts for dev and production env
+Config file for important constants
+Use controller methods with documented descriptions/routes
+Error handling middleware
+Authentication middleware for protecting routes and setting user roles
+Validation using Mongoose and no external libraries
+Use async/await (create middleware to clean up controller methods) 
+

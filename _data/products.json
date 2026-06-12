@@ -1,0 +1,29 @@
+[
+    {
+        "_id": "5d713995b721c3bb38c1f5d0",
+        "name": "Bio-Regenerative Serum",
+        "description": "Powerful serum with plant-based stem cells for skin rejuvenation.",
+        "price": 85.00,
+        "category": "Serums",
+        "stock": 50,
+        "user": "5d713995b721c3bb38c1f5b1"
+    },
+    {
+        "_id": "5d713995b721c3bb38c1f5d1",
+        "name": "Hyaluronic Deep Moisturizer",
+        "description": "Intense hydration for all skin types using biocosmetic technology.",
+        "price": 45.99,
+        "category": "Moisturizers",
+        "stock": 100,
+        "user": "5d713995b721c3bb38c1f5b1"
+    },
+    {
+        "_id": "5d713995b721c3bb38c1f5d2",
+        "name": "Gentle Cleansing Foam",
+        "description": "Soap-free cleanser that maintains skin's natural balance.",
+        "price": 28.50,
+        "category": "Cleansers",
+        "stock": 200,
+        "user": "5d713995b721c3bb38c1f5b1"
+    }
+]
